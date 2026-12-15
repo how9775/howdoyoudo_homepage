@@ -74,12 +74,37 @@ function CompanyProfileSetting() {
     try {
       setUploading(true);
       
-      const formData = new FormData();
-      formData.append('file', selectedFile);
-      
-      const response = await fetch('/api/admin/settings/introduction', {
+      // 1. presigned URL 발급 (Vercel 본문 한도 4.5MB를 피하기 위해 R2로 직접 업로드)
+      const presignRes = await fetch('/api/admin/settings/introduction', {
         method: 'POST',
-        body: formData,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fileName: selectedFile.name,
+          fileType: selectedFile.type,
+          fileSize: selectedFile.size,
+        }),
+      });
+      const presign = await presignRes.json();
+      if (!presign.success) {
+        alert(presign.error || '업로드 준비에 실패했습니다.');
+        return;
+      }
+
+      // 2. R2로 직접 업로드
+      const uploadRes = await fetch(presign.data.uploadUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/pdf' },
+        body: selectedFile,
+      });
+      if (!uploadRes.ok) {
+        throw new Error(`R2 업로드 실패: ${uploadRes.status}`);
+      }
+
+      // 3. 업로드 완료 처리 (기존 파일 정리)
+      const response = await fetch('/api/admin/settings/introduction', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: presign.data.key }),
       });
 
       const data = await response.json();
