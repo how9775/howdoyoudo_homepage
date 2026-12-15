@@ -7,7 +7,7 @@ export default function AdminLayout({
 }) {
 
   return (
-    <div className="admin-wrapper min-h-screen bg-gray-50">
+    <div className="admin-wrapper min-h-screen bg-gray-50" style={{ colorScheme: "light" }}>
       <Header/>
       {/* Main Content */}
       {children}
