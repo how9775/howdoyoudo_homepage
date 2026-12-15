@@ -4,6 +4,7 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import ScrollToTop from '@/components/ui/ScrollToTop'
 import '../styles/globals.css'
+import { SITE_URL } from '@/lib/seo'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -17,6 +18,8 @@ export const viewport = {
 };
 
 export const metadata: Metadata = {
+  // 상대 경로(OG 이미지, canonical)를 절대 URL로 변환하는 기준
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'HOWDOYOUDO | (주) 하우두유두',
     template: '%s | HOWDOYOUDO | (주) 하우두유두'

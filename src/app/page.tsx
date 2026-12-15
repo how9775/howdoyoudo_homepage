@@ -7,7 +7,11 @@ import { Metadata } from 'next'
 export const metadata: Metadata = {
   description: '하우두유두는 20년 동안 축적된 경험과 노하우를 바탕으로 기업 이미지와 경쟁력 강화를 위한 손과 발이 되고자 합니다. BTL 영역의 통합적인 프로모션 대행사로서 One Stop Service를 제공합니다.',
   keywords: ['토탈 이벤트 대행사', 'BTL 프로모션', '원스톱 서비스', '마케팅 솔루션'],
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
+    url: '/',
     title: 'HOWDOYOUDO | (주) 하우두유두',
     description: 'BTL 영역의 통합적인 프로모션 대행사 - 20년 경험의 전문가 그룹',
     type: 'website',

@@ -3,9 +3,9 @@ import { Suspense } from 'react';
 import { WorksResponse } from '@/types/works';
 import WorksClient from './_components/WorksClient';
 import PageHeader from '@/components/sections/PageHeader';
-import { WORKS_TAG } from '@/lib/seo';
+import { SITE_URL, WORKS_TAG } from '@/lib/seo';
 
-const BASE_URL = 'https://hdyd.co.kr';
+const BASE_URL = SITE_URL;
 
 export const metadata: Metadata = {
   title: 'Works | HOWDOYOUDO',

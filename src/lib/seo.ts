@@ -1,6 +1,7 @@
 import { revalidatePath, revalidateTag } from 'next/cache';
 
-export const SITE_URL = 'https://hdyd.co.kr';
+// 실제 서비스 호스트(www). hdyd.co.kr → www.hdyd.co.kr 로 리다이렉트되므로 canonical/sitemap은 반드시 www 사용
+export const SITE_URL = 'https://www.hdyd.co.kr';
 export const SITE_HOST = new URL(SITE_URL).host;
 
 // works 관련 fetch 캐시 태그

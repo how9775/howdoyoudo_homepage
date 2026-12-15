@@ -15,7 +15,11 @@ export const metadata: Metadata = {
     'PROFESSIONAL',
     '토탈 솔루션'
   ],
+  alternates: {
+    canonical: '/about',
+  },
   openGraph: {
+    url: '/about',
     title: 'About | HOWDOYOUDO',
     description: '하우두유두의 서비스 프로세스 - Proposals, Prepare, Action',
     type: 'website',

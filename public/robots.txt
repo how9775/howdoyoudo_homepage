@@ -37,4 +37,4 @@ Disallow: /admin
 Disallow: /api
 
 # Sitemap 위치
-Sitemap: https://hdyd.co.kr/sitemap.xml
+Sitemap: https://www.hdyd.co.kr/sitemap.xml

@@ -1,4 +1,4 @@
-// IndexNow 소유 확인용 키 파일 (https://hdyd.co.kr/indexnow-key.txt)
+// IndexNow 소유 확인용 키 파일 (https://www.hdyd.co.kr/indexnow-key.txt)
 export function GET() {
   const key = process.env.INDEXNOW_KEY;
   if (!key) {

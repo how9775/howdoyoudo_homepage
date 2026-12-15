@@ -20,7 +20,11 @@ export const metadata: Metadata = {
     'BTL 마케팅 상담',
     '이벤트 문의'
   ],
+  alternates: {
+    canonical: '/contact',
+  },
   openGraph: {
+    url: '/contact',
     title: 'Contact | HOWDOYOUDO',
     description: '하우두유두 연락처 및 오시는 길 - 서울시 금천구 벽산디지털밸리 5차',
     type: 'website',

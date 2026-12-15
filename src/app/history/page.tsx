@@ -14,7 +14,11 @@ export const metadata: Metadata = {
     '프로젝트 기록',
     '브랜드 히스토리'
   ],
+  alternates: {
+    canonical: '/history',
+  },
   openGraph: {
+    url: '/history',
     title: 'History | HOWDOYOUDO',
     description: '2005년부터 20년간의 하우두유두 연혁과 주요 프로젝트',
     type: 'website',
